@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link, useLocation, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useEditor, EditorContent } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import { Placeholder } from '@tiptap/extensions';
@@ -42,6 +42,12 @@ export default function EditorPage() {
 
 function DocumentEditor({ initialDoc }) {
   const location = useLocation();
+  const navigate = useNavigate();
+  // Select the title only right after "New document"; history state would otherwise survive a reload.
+  const [focusTitle] = useState(Boolean(location.state?.focusTitle));
+  useEffect(() => {
+    if (location.state?.focusTitle) navigate(location.pathname, { replace: true, state: null });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const [meta, setMeta] = useState(initialDoc); // everything except live content
   const [title, setTitle] = useState(initialDoc.title);
   const [status, setStatus] = useState('saved'); // saved | dirty | saving | error | conflict
@@ -228,8 +234,8 @@ function DocumentEditor({ initialDoc }) {
             readOnly={!canEdit}
             maxLength={200}
             aria-label="Document title"
-            autoFocus={Boolean(location.state?.focusTitle)}
-            onFocus={(e) => location.state?.focusTitle && e.target.select()}
+            autoFocus={focusTitle}
+            onFocus={(e) => focusTitle && e.target.select()}
           />
           <div className="doc-subline small muted">
             {isOwner ? (

@@ -11,6 +11,7 @@
 - **The test suite:** I described the behaviours to pin down (role matrix, 404 hiding, 409 conflicts, import edge cases). The AI wrote the Supertest cases, and I checked that each assertion tests the behaviour and not the implementation.
 - **Browser checks:** the agent clicked through the real UI (create → format → reload → share → switch to the viewer account → import), and it simulated a second user editing the doc through the API to trigger the conflict banner. That flow is tedious to repeat by hand.
 - **Sample files:** it generated a real `.docx` with python-docx, so import is tested against an actual Word file rather than a mock.
+- **Walkthrough video:** it scripted headless Chrome to capture each step of the real app, then built the video with HyperFrames and a local AI voice. Capturing those screenshots exposed one more bug: after reloading a newly created document, the title was selected again. That is fixed.
 
 ## What I changed or rejected
 
