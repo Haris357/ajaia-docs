@@ -2,7 +2,7 @@
 
 A lightweight collaborative document editor: create, format, import, share and co-edit documents in the browser.
 
-**Live app:** `<LIVE_URL>`. There is no password: pick a demo user on the sign-in screen.
+**Live app:** https://ajaia-docs-mjej.onrender.com. There is no password: pick a demo user on the sign-in screen.
 
 | Demo user | Email | Starts with |
 |---|---|---|

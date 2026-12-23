@@ -1,7 +1,7 @@
 # Submission: Ajaia Docs
 
 **Candidate:** Haris Imran
-**Live app:** <LIVE_URL> (no password; pick Alice, Bob or Carol on the sign-in screen)
+**Live app:** https://ajaia-docs-mjej.onrender.com (no password; pick Alice, Bob or Carol on the sign-in screen)
 **Walkthrough video:** see [VIDEO_URL.txt](VIDEO_URL.txt)
 
 ## Included
