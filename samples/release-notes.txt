@@ -1,0 +1,6 @@
+Release notes
+
+This plain-text file becomes paragraphs.
+Line breaks inside a paragraph are kept.
+
+Special characters like <tags> & ampersands are escaped.
