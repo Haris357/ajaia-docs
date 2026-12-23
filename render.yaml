@@ -1,0 +1,14 @@
+# Render Blueprint: New -> Blueprint -> pick this repo. Free plan, built from the Dockerfile.
+services:
+  - type: web
+    name: ajaia-docs
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DATABASE_URL          # libsql://<db>-<org>.turso.io
+        sync: false
+      - key: DATABASE_AUTH_TOKEN   # Turso database token
+        sync: false

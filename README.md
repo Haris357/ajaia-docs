@@ -23,7 +23,7 @@ To try sharing, open the app in two browsers (or one normal and one private wind
 
 ## Run locally
 
-Requires **Node.js 22.13+** (Node 24 recommended). The app uses the built-in `node:sqlite` module, so there are no native modules to compile.
+Requires **Node.js 20+** (Node 24 recommended). Locally, data is kept in a SQLite file through `@libsql/client`, so no database server is needed.
 
 ```bash
 npm install
@@ -48,24 +48,26 @@ Configuration (all optional):
 | Variable | Default | Purpose |
 |---|---|---|
 | `PORT` | `3001` | HTTP port |
-| `DATABASE_PATH` | `./data/docs.db` | SQLite file (created automatically, with seed data on first boot) |
+| `DATABASE_URL` | `file:` URL of `./data/docs.db` | Local SQLite file, or `libsql://…` for a hosted Turso database. Created and seeded on first boot |
+| `DATABASE_AUTH_TOKEN` | none | Turso token (only needed for `libsql://` URLs) |
 | `SESSION_SECRET` | dev value | Signs the session cookie. **Set it in production.** |
 
 To reset the local data, delete the `data/` folder.
 
 ## Deployment
 
-A single Docker image ([`Dockerfile`](Dockerfile)) is deployed on Railway ([`railway.json`](railway.json)), with a volume mounted at `/data` so the SQLite database survives redeploys. Steps to reproduce:
+The live app runs on two free tiers, so nobody pays to run or review it:
 
-```bash
-railway login && railway init
-railway up                                  # builds the Dockerfile
-railway volume add --mount-path /data
-railway variables --set SESSION_SECRET=<random string>
-railway domain                              # get a public URL
-```
+- **Render** (free web service) builds and runs the [`Dockerfile`](Dockerfile), configured by [`render.yaml`](render.yaml).
+- **Turso** (free libSQL database) stores the data. Render's free disk is wiped on restarts, so the data has to live outside the container. libSQL is SQLite-compatible, so the code and SQL are the same locally and in production.
 
-Any host that runs a Docker container with a persistent disk will also work (Fly.io, Render with a disk, a VM).
+To reproduce:
+
+1. Create a database at [turso.tech](https://turso.tech). Copy its `libsql://…` URL and create a database token.
+2. In Render: **New → Blueprint**, pick this repo, and enter `DATABASE_URL` and `DATABASE_AUTH_TOKEN` when prompted. `SESSION_SECRET` is generated automatically.
+3. The schema and demo data are created on first boot.
+
+The free Render instance sleeps after about 15 minutes idle, so the first request after that takes up to a minute. No data is lost.
 
 ## Project layout
 

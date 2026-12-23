@@ -3,12 +3,12 @@
 ## Shape of the system
 
 ```
-Browser (React + TipTap)  ──JSON/multipart──▶  Express API  ──▶  SQLite (node:sqlite, one file)
+Browser (React + TipTap)  ──JSON/multipart──▶  Express API  ──▶  libSQL / SQLite (local file in dev, Turso in prod)
         ▲                                         │
         └────── static build served by the same process
 ```
 
-The app is a single Node process in a single Docker image. For an internal tool at this scale, one deploy unit and one database file mean fewer moving parts to set up, review and keep running. The database path comes from the environment and sits on a mounted volume in production.
+The app is a single Node process in a single Docker image. For an internal tool at this scale, one deploy unit and one database file mean fewer moving parts to set up, review and keep running. The database is libSQL, which is SQLite-compatible: a local file in development and tests, and a free hosted Turso database in production. The free container host (Render) has no persistent disk, so data must live outside it.
 
 ## What I prioritized, and why
 
@@ -29,7 +29,7 @@ The app is a single Node process in a single Docker image. For an internal tool 
 | **Version-number conflicts**, not real-time CRDT (Yjs) | Prevents lost writes with ~30 lines of code and is fully testable; real-time sync means a websocket server and a different persistence model | No character-level merging: concurrent editors see a conflict and choose a version |
 | **8 s polling** for others' changes | Shows "someone changed this" with no extra infrastructure | Not instant. A websocket or SSE channel is the natural next step |
 | **Mocked auth** (choose a seeded user; identity in a signed, httpOnly cookie) | The brief allows it, and it makes the sharing flow quick to review | No passwords or sign-up. A real deployment would use SSO/OIDC |
-| **SQLite via built-in `node:sqlite`** | No native build step and works the same on Windows, macOS and Linux; transactions and constraints for free | One writer process. Fine for this scale; Postgres for multiple instances |
+| **libSQL (SQLite) via `@libsql/client`** | Zero setup locally (a file) and a free, persistent hosted option (Turso) with the same SQL. Reviewers never need to pay for anything | Each query is a network round trip in prod. Fine at this scale; Postgres would suit heavier relational use |
 | **Share by email with existing users only** | Keeps the sharing model honest without an invitation system | Can't invite someone who doesn't have an account yet |
 
 ## Deliberately out of scope

@@ -6,8 +6,8 @@ import { createApp } from '../server/app.js';
 
 let app;
 
-beforeEach(() => {
-  app = createApp(createRepo(openDb(':memory:')), { sessionSecret: 'test' });
+beforeEach(async () => {
+  app = createApp(createRepo(await openDb(':memory:')), { sessionSecret: 'test' });
 });
 
 /** A supertest agent that keeps cookies, signed in as a seeded user. */

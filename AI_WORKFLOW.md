@@ -18,7 +18,7 @@
 - **Share dialog focus bug.** The generated dialog used React `autoFocus` on the email field, but `<dialog>.showModal()` moves focus to the first focusable element (the close button). Typing an email after opening the dialog went nowhere. The browser test caught this, and I fixed it by focusing the input explicitly after `showModal()`.
 - **Windows-only dev script bug.** The first `npm run dev` script used `cmd1 & cmd2`, which runs both processes on macOS and Linux but runs them one after the other under Windows' cmd, so Vite never started. I replaced it with `concurrently`.
 - **Rejected suggestions:**
-  - `better-sqlite3`: a native build step that often breaks on Windows and in slim containers. I used Node's built-in `node:sqlite` instead.
+  - `better-sqlite3`: a native build step that often breaks on Windows and in slim containers. I first used Node's built-in `node:sqlite`. When the planned host (Railway) turned out to need a paid plan, I moved to `@libsql/client` so the same SQLite code could run against a free hosted Turso database. Because all queries already went through one repository module, this was a contained change, and the same tests confirmed it.
   - Returning 403 for documents a user can't see: this reveals which IDs exist, so the API returns 404.
   - Sanitizing only at import time: every write is sanitized, because shared HTML is shown to other users.
 - **Scope pushback:** a real-time CRDT (Yjs + websockets) was an obvious "impressive" option. I chose version-based conflict detection plus polling, because it prevents lost work, is testable, and fits the time box. The tradeoff is explained in ARCHITECTURE.md.

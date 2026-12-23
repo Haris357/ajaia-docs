@@ -13,7 +13,7 @@
 | Architecture note | [ARCHITECTURE.md](ARCHITECTURE.md) |
 | AI workflow note | [AI_WORKFLOW.md](AI_WORKFLOW.md) |
 | Walkthrough video URL | [VIDEO_URL.txt](VIDEO_URL.txt) |
-| Deployment config | `Dockerfile`, `.dockerignore`, `railway.json` |
+| Deployment config | `Dockerfile`, `.dockerignore`, `render.yaml` (Render free tier + Turso free database) |
 | Automated tests | `tests/api.test.js` (12 tests, `npm test`) |
 | Sample import files | `samples/` (.md, .txt, .docx) |
 
@@ -36,7 +36,7 @@
 - conflict detection on concurrent edits
 - polling-based pickup of other users' changes
 - Markdown export
-- SQLite persistence on a mounted volume
+- persistence in SQLite locally and Turso (hosted libSQL) in production
 
 **Stretch items done:** role-based permissions (viewer/editor) and export to Markdown.
 
